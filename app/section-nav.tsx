@@ -8,6 +8,7 @@ export const steps = [
   ["param", "매개변수·return"],
   ["list", "리스트"],
   ["dict", "딕셔너리"],
+  ["recap", "한눈에 정리"],
   ["quiz", "퀴즈 풀기"],
 ] as const;
 
