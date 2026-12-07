@@ -1,93 +1,172 @@
 @import "tailwindcss";
 
-/* 색상표 — static: 클래스로 쓰지 않아도 항상 CSS 변수로 내보냄 */
+/* 연습장(모눈 노트) 색상표 — static: 클래스로 쓰지 않아도 항상 CSS 변수로 내보냄 */
 @theme static {
-  --color-page: #f5f7fb;
-  --color-card: #ffffff;
-  --color-line: #d9dfec;
-  --color-ink: #16203a;
-  --color-muted: #5d6987;
-  --color-accent: #3b5bdb;
-  --color-accent-soft: #e8edff;
-  --color-func: #0b8a6f;
-  --color-func-soft: #e2f6f0;
-  --color-gold: #f2c14e;
-  --color-code: #14193a;
-  --color-code-fg: #e8ecff;
-  --color-code-hi: #2a3470;
-  --color-code-dim: #7f8ab8;
+  --color-paper: #f7f3ea;
+  --color-sheet: #fffdf7;
+  --color-slip: #f2ecdd;
+  --color-ink: #1d2230;
+  --color-ink-soft: #4b5267;
+  --color-rule: #d3cab4;
+  --color-marker: #ffe066;
+  --color-marker-wash: rgba(255, 224, 102, 0.55);
+  --color-on-marker: #1d2230;
+  --color-pen: #2447d6;
+  --color-pen-soft: #e6ebff;
+  --color-on-pen: #ffffff;
+  --color-leaf: #0b6e52;
+  --color-leaf-soft: #def3ea;
+  --color-red: #cf2d36;
+  --color-red-soft: #fde8e6;
+  --color-grid: rgba(36, 71, 214, 0.07);
+
+  --color-tok-kw: #a3265f;
+  --color-tok-name: #86520a;
+  --color-tok-param: #0b7a5a;
+  --color-tok-expr: #1f4fc4;
+  --color-tok-dim: #8a8470;
+
+  --font-display: "Black Han Sans", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --font-hand: "Nanum Pen Script", "IBM Plex Sans KR", cursive;
+  --font-code: "IBM Plex Mono", "IBM Plex Sans KR", "D2Coding", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-page: #0d1226;
-    --color-card: #161d38;
-    --color-line: #2c3558;
-    --color-ink: #eef1ff;
-    --color-muted: #a3adcf;
-    --color-accent: #8fa6ff;
-    --color-accent-soft: #232d57;
-    --color-func: #4fd1ae;
-    --color-func-soft: #11332e;
+    --color-paper: #14171f;
+    --color-sheet: #1b1f2a;
+    --color-slip: #11141b;
+    --color-ink: #ece8dc;
+    --color-ink-soft: #aab0c2;
+    --color-rule: #363b4f;
+    --color-marker: #f2d24a;
+    --color-marker-wash: rgba(242, 210, 74, 0.24);
+    --color-pen: #93abff;
+    --color-pen-soft: #232c52;
+    --color-on-pen: #0d1330;
+    --color-leaf: #56d7ab;
+    --color-leaf-soft: #12312a;
+    --color-red: #ff8085;
+    --color-red-soft: #3a1b1f;
+    --color-grid: rgba(147, 171, 255, 0.06);
+    --color-tok-kw: #ff9ec7;
+    --color-tok-name: #ffd479;
+    --color-tok-param: #7fe3c4;
+    --color-tok-expr: #9fc2ff;
+    --color-tok-dim: #7f8ab8;
   }
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  scrollbar-color: var(--color-rule) transparent;
+  scrollbar-width: thin;
+  accent-color: var(--color-pen);
+}
 
 body {
-  background: var(--color-page);
+  background-color: var(--color-paper);
+  background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--color-ink);
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-family: "IBM Plex Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   word-break: keep-all;
-  line-height: 1.6;
+  line-height: 1.7;
+  caret-color: var(--color-pen);
 }
+
+::selection { background: var(--color-marker); color: var(--color-on-marker); }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* 형광펜 칠 */
+.hl {
+  background: linear-gradient(transparent 58%, var(--color-marker) 58% 92%, transparent 92%);
+  padding: 0 .12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: inherit;
+}
+@media (prefers-color-scheme: dark) { .hl { background: linear-gradient(transparent 58%, var(--color-marker-wash) 58% 92%, transparent 92%); } }
+
+@layer components {
+/* 종이 위의 칸 */
+.panel { background: var(--color-sheet); border: 1.5px solid var(--color-ink); border-radius: 12px; }
+.slip { background: var(--color-slip); border-radius: 10px; }
 
 /* 버튼 */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
-  min-height: 2.5rem; padding: .4rem .95rem; border-radius: .7rem;
-  border: 1.5px solid var(--color-line); background: var(--color-card); color: var(--color-ink);
-  font-weight: 700; font-size: .92rem; cursor: pointer; transition: transform .08s, background .15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 10px;
+  border: 1.5px solid var(--color-ink); background: var(--color-sheet); color: var(--color-ink);
+  font-weight: 700; font-size: .95rem; cursor: pointer;
+  transition: background-color .15s, transform .1s;
 }
-.btn:hover:not(:disabled) { background: var(--color-accent-soft); }
-.btn:active:not(:disabled) { transform: scale(.97); }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn:focus-visible, .input:focus-visible, .tok:focus-visible, .choice:has(input:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 2px; }
-.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
-.btn-primary:hover:not(:disabled) { background: var(--color-accent); filter: brightness(1.1); }
-.btn-lg { min-height: 3.25rem; font-size: 1.05rem; }
+.btn:hover:not(:disabled) { background: var(--color-marker-wash); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-primary { background: var(--color-pen); border-color: var(--color-pen); color: var(--color-on-pen); }
+.btn-primary:hover:not(:disabled) { background: var(--color-pen); filter: brightness(1.12); }
+.btn-lg { min-height: 3.4rem; padding-inline: 1.6rem; font-size: 1.05rem; }
+.btn:focus-visible, .input:focus-visible, .tok:focus-visible, .opt:has(input:focus-visible), .dot:focus-visible, a:focus-visible {
+  outline: 3px solid var(--color-pen); outline-offset: 3px;
+}
 
 /* 입력칸 */
 .input {
-  width: 100%; padding: .55rem .75rem; border-radius: .7rem; font: inherit; font-weight: 500;
-  border: 1.5px solid var(--color-line); background: var(--color-card); color: var(--color-ink);
+  width: 100%; padding: .6rem .8rem; border-radius: 10px; font: inherit; font-weight: 500; line-height: 1.5;
+  border: 1.5px solid var(--color-ink); background: var(--color-sheet); color: var(--color-ink);
 }
+.input::placeholder { color: var(--color-ink-soft); opacity: .7; }
+.input[aria-invalid="true"] { border-color: var(--color-red); }
 
 /* 객관식 보기 */
-.choice {
-  display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; border-radius: .8rem; cursor: pointer;
-  border: 1.5px solid var(--color-line); background: var(--color-card); transition: background .12s, border-color .12s;
+.opt {
+  display: flex; align-items: center; gap: .7rem; min-height: 3rem; padding: .55rem .85rem; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid var(--color-rule); background: var(--color-sheet); transition: background-color .12s, border-color .12s;
 }
-.choice:hover { background: var(--color-accent-soft); }
-.choice-on { border-color: var(--color-accent); background: var(--color-accent-soft); }
-.choice-no {
-  display: grid; place-items: center; width: 1.7rem; height: 1.7rem; flex: none; border-radius: 999px;
-  background: var(--color-line); font-weight: 800; font-size: .85rem;
+.opt:hover { border-color: var(--color-ink); }
+.opt-on { border-color: var(--color-ink); background: var(--color-marker-wash); }
+.opt-no {
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none; border-radius: 999px;
+  border: 1.5px solid var(--color-ink); font-weight: 700; font-size: .85rem; font-variant-numeric: tabular-nums;
 }
-.choice-on .choice-no { background: var(--color-accent); color: #fff; }
+.opt-on .opt-no { background: var(--color-ink); color: var(--color-paper); }
 
 /* 코드 구조 설명용 조각 */
-.tok { font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 2px dashed currentColor; padding: 0 .1rem; cursor: pointer; border-radius: .25rem; white-space: pre; }
-.tok:hover { background: rgba(255,255,255,.12); }
-.tok-on { background: rgba(255,255,255,.2); border-bottom-style: solid; }
-.tok-kw { color: #ff9ec7; }
-.tok-name { color: #ffd479; }
-.tok-param { color: #7fe3c4; }
-.tok-sym { color: #ffffff; }
-.tok-expr { color: #9fd0ff; }
-.tok-indent { color: #7f8ab8; }
+.tok { font: inherit; color: inherit; background: transparent; border: 0; padding: 0 .12em; cursor: pointer; border-radius: 4px; white-space: pre; text-decoration: underline dotted; text-underline-offset: .28em; text-decoration-thickness: 2px; }
+.tok:hover { background: var(--color-marker-wash); }
+.tok-on { background: var(--color-marker); color: var(--color-on-marker) !important; text-decoration-style: solid; }
+.tok-kw { color: var(--color-tok-kw); font-weight: 600; }
+.tok-name { color: var(--color-tok-name); }
+.tok-param { color: var(--color-tok-param); }
+.tok-sym { color: var(--color-ink); }
+.tok-expr { color: var(--color-tok-expr); }
+.tok-indent { color: var(--color-tok-dim); }
 
-/* 방금 바뀐 값 강조 */
-@keyframes pop { 0% { transform: scale(.9); opacity: .4; } 60% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
-.pop { animation: pop .35s ease-out; }
-@media (prefers-reduced-motion: reduce) { .pop { animation: none; } html { scroll-behavior: auto; } }
+/* 단계 점 */
+.dot { width: .75rem; height: .75rem; border-radius: 999px; border: 1.5px solid var(--color-ink); background: transparent; padding: 0; cursor: pointer; position: relative; }
+.dot::after { content: ""; position: absolute; inset: -.55rem; } /* 누르기 쉽게 터치 영역 확대 */
+.dot-done { background: var(--color-ink-soft); border-color: var(--color-ink-soft); }
+.dot-now { background: var(--color-marker); width: 1rem; height: 1rem; }
+}
+
+/* 방금 바뀐 값: 형광펜이 칠해진다 */
+@keyframes paint { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+.flash {
+  background-image: linear-gradient(var(--color-marker-wash), var(--color-marker-wash));
+  background-repeat: no-repeat; background-size: 100% 100%;
+  animation: paint .45s cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes settle { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.settle { animation: settle .35s cubic-bezier(.16, 1, .3, 1); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flash, .settle, .spin { animation: none; }
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0s !important; }
+}

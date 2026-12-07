@@ -30,11 +30,10 @@ export function CodeAnatomy() {
   const cur = parts[sel];
   const b = { sel, onPick: setSel };
 
-
   return (
-    <div className="rounded-2xl border border-line bg-card p-4 shadow-sm sm:p-5">
-      <p className="mb-3 text-sm text-muted">코드의 색칠된 부분을 눌러 보세요. 각 부분이 무슨 역할인지 알려 줘요.</p>
-      <pre className="m-0 overflow-x-auto rounded-xl bg-code p-4 text-[16px] leading-9 text-code-fg">
+    <div className="panel p-4 sm:p-5">
+      <p className="mb-3 mt-0 text-sm text-ink-soft">코드에서 밑줄 친 부분을 눌러 보세요. 각 부분이 어떤 역할인지 알려 줘요.</p>
+      <pre className="slip m-0 overflow-x-auto px-4 py-3 font-code text-[17px] leading-10">
         <div>
           <Btn {...b} id="def" /> <Btn {...b} id="name" />(<Btn {...b} id="params" />)<Btn {...b} id="colon" />
         </div>
@@ -43,14 +42,14 @@ export function CodeAnatomy() {
           <Btn {...b} id="ret" />
           <Btn {...b} id="expr" />
         </div>
-        <div className="mt-2 text-code-dim"># 함수 부르기</div>
+        <div className="mt-1 text-ink-soft"># 함수 부르기</div>
         <div>
           <Btn {...b} id="call" />(<Btn {...b} id="args" />)
         </div>
       </pre>
-      <div className="pop mt-4 rounded-xl border-l-4 border-accent bg-accent-soft px-4 py-3" key={cur.id} aria-live="polite">
+      <div className="settle mt-4 rounded-lg bg-pen-soft px-4 py-3" key={cur.id} aria-live="polite">
         <div className="mb-1 font-bold">{cur.title}</div>
-        <div className="text-[15px] leading-relaxed">{cur.desc}</div>
+        <div className="max-w-[68ch] text-[16px] leading-relaxed">{cur.desc}</div>
       </div>
     </div>
   );
